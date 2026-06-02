@@ -1,4 +1,3 @@
-```markdown
 # 🛒 Store Item Demand Forecasting using Optimized LightGBM
 
 ## 🎯 Project Overview
@@ -33,15 +32,24 @@ Upon executing the pipeline across **815,000 training samples**, the optimizatio
 | **Mean Absolute Error (MAE)** | 6.01 units |
 | **SMAPE Score** | **12.70%** |
 
-*The pipeline automatically evaluates the metrics and exports a clean, evaluation plot (`forecast_evaluation_clean.png`) mapping actual sales against the LightGBM forecast.*
+### 🖥️ Execution Logs:
+```text
+🔍 1. Auto-Detecting Data Paths inside Kaggle Cloud...
+✅ Found Train Data at: ../input/competitions/demand-forecasting-kernels-only/train.csv
+✅ Found Test Data at: ../input/competitions/demand-forecasting-kernels-only/test.csv
+🛠️ 2. Engineering Time-Series Features (Lags & Rolling Windows)...
+📈 3. Training Advanced LightGBM Model on 815,000 samples...
+[LightGBM] [Info] Auto-choosing col-wise multi-threading, the overhead of testing was 0.055758 seconds.
+[LightGBM] [Info] Total Bins 1440
+[LightGBM] [Info] Number of data points in the train set: 815000, number of used features: 13
 
----
+========================================
+🎯 MODEL PERFORMANCE METRICS
+========================================
+• Mean Absolute Error (MAE): 6.01 units
+• SMAPE Score              : 12.70%
+========================================
 
-## 🚀 Key Implementation Snippet
-```python
-# Multi-week historical lags generation to align with the 3-month forecast horizon
-df["sales_lag_91"] = df.groupby(["store", "item"])["sales"].shift(91)
-df["sales_lag_98"] = df.groupby(["store", "item"])["sales"].shift(98)
+📊 5. Generating Clean Visual Evaluation Plot...
 
-# Rolling metrics engineered completely out of the lag window to block leakage
-df["sales_roll_mean_7"] = df.groupby(["store", "item"])["sales_lag_91"].transform(lambda x: x.rolling(window=7).mean())
+<img width="1388" height="590" alt="__results___0_1" src="https://github.com/user-attachments/assets/755ea124-a0cf-42c4-b048-bdf6d0177bae" />
